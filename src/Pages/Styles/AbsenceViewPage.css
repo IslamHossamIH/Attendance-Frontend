@@ -1,0 +1,402 @@
+/* src/Pages/Styles/AbsenceViewPage.css (Exact Synchronization from AttendanceBehaviour-Frontend Absence.css) */
+:root {
+    --primary-red: #E60028;
+    --primary-red-light: #ff4757;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+    --border-color: #e9ecef;
+    --bg-light-gray: #f8f9fa;
+    --status-present-bg: #d4edda;
+    --status-present-text: #28a745;
+    --status-absent-bg: #f8d7da;
+    --status-absent-text: #dc3545;
+    --status-late-bg: #fff3cd;
+    --status-late-text: #ffc107;
+}
+
+/* Enhanced Filter Layout */
+.absence-log-filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 28px;
+    margin-bottom: 40px; /* Increased spacing */
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    z-index: 1000;
+}
+
+.absence-log-filters:hover {
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15);
+}
+
+.absence-log-filters .filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.absence-log-filters .filter-group label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    letter-spacing: 0.3px;
+}
+
+/* Enhanced input and select styling */
+.absence-log-filters .filter-group select,
+.absence-log-filters .filter-group input[type="date"],
+.absence-log-filters .filter-group input[type="number"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.absence-log-filters .filter-group select:hover,
+.absence-log-filters .filter-group input:hover {
+    border-color: var(--primary-red);
+}
+
+.absence-log-filters .filter-group select:focus,
+.absence-log-filters .filter-group input:focus {
+    outline: none;
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 3px rgba(230, 0, 40, 0.1);
+}
+
+/* Enhanced Container */
+.absence-log-container {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.absence-log-container:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.absence-log-container h3 {
+    margin: 0 0 20px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.3px;
+}
+
+.absence-log-container hr {
+    border: none;
+    border-top: 2px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+/* Current Filters Display as Cards */
+.current-filters-container {
+    margin-bottom: 25px;
+}
+
+.filters-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.filters-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.filter-card:hover {
+    border-color: var(--primary-red);
+}
+
+.filter-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.filter-card-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Enhanced Table Container */
+.table-container {
+    width: 100%;
+    max-height: 70vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: transparent;
+    padding: 4px;
+}
+
+/* Enhanced Table Styling */
+.absence-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    text-align: left;
+}
+
+.absence-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg-body); /* To hide rows moving behind header */
+}
+
+.absence-table th {
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 16px 24px;
+    border: none;
+}
+
+.absence-table tbody tr {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid var(--glass-border);
+}
+
+.absence-table tbody tr:hover {
+    background: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.absence-table td {
+    padding: 20px 24px;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.absence-table td:first-child { 
+    border-left: 1px solid var(--glass-border);
+    border-radius: 16px 0 0 16px; 
+}
+
+.absence-table td:last-child { 
+    border-right: 1px solid var(--glass-border);
+    border-radius: 0 16px 16px 0; 
+}
+
+.student-name-cell {
+    font-size: 16px !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* Enhanced Status Badges */
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-absent {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.status-late {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* Enhanced Delete Button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #b02a37;
+    transform: scale(1.1);
+}
+
+.delete-btn svg {
+    font-size: 1.2em;
+}
+
+/* Excuse Toggle Styles for AbsencePage */
+.absence-table .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+
+.absence-table .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.absence-table .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #dc3545; /* Red for Off (no excuse) */
+    transition: .4s;
+    border-radius: 22px;
+}
+
+.absence-table .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.absence-table input:checked + .slider {
+    background-color: #28a745; /* Green for On (has excuse) */
+}
+
+.absence-table input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+.absence-table .slider.round {
+    border-radius: 22px;
+}
+
+.absence-table .slider.round:before {
+    border-radius: 50%;
+}
+
+/* Welcome Section */
+.welcome-section {
+    background: #dc2626;
+    padding: 30px 35px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.25);
+}
+
+.welcome-content h1 {
+    font-size: 32px;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.welcome-content p {
+    font-size: 17px;
+    margin: 0;
+    opacity: 0.95;
+}
+
+.card-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-button:hover {
+    background: #b91c1c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .absence-log-filters {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .absence-table {
+        display: table;
+        width: 100%;
+        min-width: 980px;
+        white-space: nowrap;
+    }
+}
